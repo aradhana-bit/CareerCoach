@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, GraduationCap, Sparkles, Target, TrendingUp, UserRound, CheckCircle2, LogOut, BookOpen, Compass, FileText, Code2, PencilLine } from 'lucide-react';
 const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 const paths=[{type:'student',title:'I’m a student',detail:'Build skills, land internships and get placement-ready.',icon:GraduationCap,tag:'Start strong'},{type:'professional',title:'I’m a professional',detail:'Grow your career, switch roles and reach your next milestone.',icon:BriefcaseBusiness,tag:'Level up'}];
