@@ -27,7 +27,12 @@ export default function App(){
     if(roadmapResponse.ok){const roadmapData=await roadmapResponse.json();setRoadmap(roadmapData.roadmap);}
     setScreen('dashboard');
   };
-  useEffect(()=>{\n    const token=localStorage.getItem('careercoach_token');\n    if(!token){setCheckingSession(false);return;}\n    loadDashboard(token).catch(()=>{localStorage.removeItem('careercoach_token');setAccount(null);}).finally(()=>setCheckingSession(false));\n  },[]);\n  const generateRoadmap=async()=>{
+  useEffect(()=>{
+    const token=localStorage.getItem('careercoach_token');
+    if(!token){setCheckingSession(false);return;}
+    loadDashboard(token).catch(()=>{localStorage.removeItem('careercoach_token');setAccount(null);}).finally(()=>setCheckingSession(false));
+  },[]);
+  const generateRoadmap=async()=>{
     setRoadmapBusy(true);setRoadmapError('');
     try{const response=await fetch(API+'/roadmaps/generate',{method:'POST',headers:{Authorization:'Bearer '+localStorage.getItem('careercoach_token')}});const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not generate your roadmap.');setRoadmap(data.roadmap);}
     catch(e){setRoadmapError(e.message||'Unable to generate your roadmap. Please try again.');}
