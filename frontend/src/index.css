@@ -403,3 +403,27 @@ button:disabled{cursor:not-allowed;opacity:.62}
  .dashboard-grid>.dash-card,.welcome-card,.progress-card{grid-column:1/-1!important}
  .dashboard-top h1{font-size:27px}
 }
+
+/* Student platform additions */
+.sidebar-link>svg:first-child{flex:0 0 18px;margin-left:0!important;margin-right:0!important}
+.sidebar-link>svg:first-child:last-child{margin-left:0!important}
+.sidebar-link>svg:last-child:not(:first-child){margin-left:auto!important}
+.sidebar-link{justify-content:flex-start!important}
+.student-entry-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.student-entry-form label{display:grid;gap:6px;color:#68786f;font-size:11px;font-weight:700}
+.student-entry-form input,.student-entry-form select{width:100%;min-width:0;padding:11px 12px;border:1px solid #dce7de;border-radius:9px;background:#fff;color:#354b40;font:inherit;font-size:12px}
+.student-entry-form .tool-primary{align-self:end}
+.student-record-list{display:grid;gap:9px;margin-top:15px}
+.student-record{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #e3ebe4;border-radius:11px;background:#fff}
+.student-record>div{display:grid;gap:5px;flex:1;min-width:0}
+.student-record strong{color:#294638;font-size:12px;overflow-wrap:anywhere}
+.student-record span{color:#829187;font-size:10px}
+.student-record a{color:#28745b;font-size:10px;font-weight:700;text-decoration:none}
+.student-record select{max-width:145px;padding:8px;border:1px solid #dce7de;border-radius:8px;background:#fff;color:#496454;font-size:10px}
+.student-record button{display:grid;place-items:center;padding:7px;border:0;border-radius:8px;background:#f5f8f5;color:#84958a;cursor:pointer}
+.student-stat-strip{display:flex;align-items:center;gap:13px;padding:13px 15px;margin:9px 0;border:1px solid #e3ebe4;border-radius:11px;background:#f7faf6}
+.student-stat-strip strong{font:800 22px Manrope,sans-serif;color:#28745b}
+.student-stat-strip span{color:#708176;font-size:11px}
+.portfolio-output{margin:14px 0}
+@media(max-width:600px){.student-entry-form{grid-template-columns:1fr}.student-record{flex-wrap:wrap}.student-record select{max-width:none;flex:1}.student-record>div{flex-basis:65%}}
+@media(min-width:761px){.workspace-sidebar{overflow-y:auto}.sidebar-link{flex-shrink:0}.sidebar-label{flex-shrink:0}}
