@@ -1,8 +1,4 @@
 import React,{useEffect,useMemo,useState} from 'react';
-import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
-import pdfWorker from 'pdfjs-dist/legacy/build/pdf.worker.mjs?url';
-import mammoth from 'mammoth/mammoth.browser';
-pdfjsLib.GlobalWorkerOptions.workerSrc=pdfWorker;
 import {FileText,Target,MessageSquare,Briefcase,ChevronRight,Plus,Trash2,ArrowUpRight,CalendarDays,FolderKanban,CheckCircle2,GraduationCap,Code2,Award,Compass,ClipboardList} from 'lucide-react';
 const API=(import.meta.env.VITE_API_URL||'http://localhost:5000/api').replace(/\/$/,'');
 const questionsFor=role=>{const value=(role||'').toLowerCase();if(value.includes('data'))return ['How would you handle missing values in a dataset?','Explain supervised vs unsupervised learning.','How would you explain a statistical result to a non-technical stakeholder?','Describe a data project and the decisions you made.','How do you validate a machine learning model?'];if(value.includes('software')||value.includes('developer'))return ['Walk me through a project you are proud of.','How do you approach debugging an unfamiliar issue?','Explain time and space complexity with an example.','How do you design and consume an API?','Tell me about a technical trade-off you made.'];return ['Tell me about yourself and the path that led you here.','Why are you interested in this role?','Describe a challenge you solved and what you learned.','How do you prioritize when several tasks are urgent?','What skill are you currently working to improve?'];};
@@ -84,11 +80,16 @@ export default function CareerToolkit({profile={},page='tools'}){
    let extracted='';
    if(extension==='txt')extracted=await file.text();
    else if(extension==='pdf'){
+    const pdfjsLib=await import('pdfjs-dist/legacy/build/pdf.mjs');
+    const {default:pdfWorker}=await import('pdfjs-dist/legacy/build/pdf.worker.mjs?url');
+    pdfjsLib.GlobalWorkerOptions.workerSrc=pdfWorker;
     const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
     const pages=[];
     for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){const page=await pdf.getPage(pageNo);const content=await page.getTextContent();pages.push(content.items.map(item=>item.str||'').join(' '));}
     extracted=pages.join('\n');
    }else if(extension==='docx'){
+    const mammothModule=await import('mammoth/mammoth.browser');
+    const mammoth=mammothModule.default||mammothModule;
     const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
     extracted=result.value||'';
    }else throw new Error('Upload a PDF, DOCX or TXT resume.');
