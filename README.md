@@ -259,7 +259,7 @@ The following visuals are **illustrative UI mockups** showing how the CareerCoac
 
 ![Illustrative Postman registration request mockup](docs/screenshots/postman-registration-mockup.svg)
 
-![Illustrative Postman health-check request mockup](docs/screenshots/postman-health-mockup.svg)
+The health-check visual was removed because it was not rendering reliably. The API endpoint remains documented in the Postman collection and API reference.
 
 ## Security
 
