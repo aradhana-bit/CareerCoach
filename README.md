@@ -12,6 +12,11 @@ CareerCoach is a career-development platform for students and working profession
 - Persistent career profiles backed by PostgreSQL
 - Profile completion and skills dashboard
 - AI-generated career roadmaps with milestones, skill gaps and weekly habits
+- Resume structure analyzer with section checks and improvement suggestions (runs locally in the browser)
+- Target-role skill gap checklist based on profile skills
+- Interview practice prompts with a personal answer workspace
+- Job application tracker with status and date management (saved in the current browser)
+- Password visibility control, registration password confirmation and a direct sign-in entry point
 - Protected API routes and request rate limits
 - Responsive interface for desktop and mobile
 
