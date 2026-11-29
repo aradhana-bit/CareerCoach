@@ -1,52 +1,118 @@
+<div align="center">
+
 # CareerCoach
 
-CareerCoach is a career-development platform for students and working professionals. Create a profile, define a target role, and generate an AI-assisted roadmap with practical milestones.
+**A focused career development workspace for college students.**
 
-**Live app:** https://careercoach-three.vercel.app  
-**API:** https://careercoach-api-y5py.onrender.com
+Plan your career, strengthen your skills, prepare for placements, and keep your progress organised — all in one place.
+
+[![Live App](https://img.shields.io/badge/Live%20App-Visit%20CareerCoach-245B45?style=for-the-badge)](https://careercoach-three.vercel.app)
+[![Frontend](https://img.shields.io/badge/Frontend-Vercel-111111?style=flat-square&logo=vercel&logoColor=white)](https://careercoach-three.vercel.app)
+[![Backend](https://img.shields.io/badge/Backend-Render-46E3B7?style=flat-square&logo=render&logoColor=111111)](https://careercoach-api-y5py.onrender.com)
+
+</div>
+
+---
+
+## Overview
+
+CareerCoach is a student-focused career development platform designed to bring academic planning, skill development, placement preparation, and career tracking into a single workspace.
+
+Students can build a career profile, define a target role, work on skill gaps, organise projects and applications, and access AI-assisted guidance for their next steps.
 
 ## Features
 
-- Separate student and professional onboarding
-- Secure registration and sign-in with bcrypt password hashing and JWT sessions
-- Persistent career profiles backed by PostgreSQL
-- Profile completion and skills dashboard
-- AI-generated career roadmaps with milestones, skill gaps and weekly habits
-- Resume structure analyzer with section checks and improvement suggestions (runs locally in the browser)
-- Target-role skill gap checklist based on profile skills
-- Interview practice prompts with a personal answer workspace
-- Job application tracker with status and date management (saved in the current browser)
-- Password visibility control, registration password confirmation and a direct sign-in entry point
-- Protected API routes and request rate limits
-- Responsive interface for desktop and mobile
-
-## Technology
-
-| Layer | Stack |
+| Area | What you can do |
 | --- | --- |
-| Frontend | React 18, Vite, Lucide |
-| Backend | Node.js 22, Express |
-| Database | Neon PostgreSQL |
-| Authentication | JWT, bcryptjs |
-| AI | OpenAI API |
-| Hosting | Vercel (frontend), Render (API) |
+| **Student Profile** | Maintain your education, skills, projects, career interests, target companies, and preferred locations. |
+| **Career Roadmap** | Generate a personalised roadmap with milestones, skill gaps, practical tasks, and weekly habits. |
+| **Skill Gap Finder** | Compare your current skills with the requirements of a target role or job description. |
+| **Learning Hub** | Organise learning activities and track completed lessons. |
+| **Placement Preparation** | Keep placement preparation activities in one workspace. |
+| **Resume Tools** | Analyse a resume and build a student-focused resume. |
+| **Interview Practice** | Practise interview questions and get structured feedback. |
+| **Opportunity Board** | Keep track of relevant student opportunities. |
+| **Application Tracker** | Record applications and follow their progress. |
+| **Project Tracker & Portfolio** | Organise projects and present your work. |
+| **Academic Tracker** | Keep academic activities and important dates organised. |
+| **Coding Practice** | Maintain a record of coding practice. |
+| **Goals & Weekly Reports** | Set career goals and review your progress. |
+| **Career Analytics** | View activity and progress across your workspace. |
+| **Student Support** | Use the AI Career Assistant, calendar, notifications, resource library, and settings. |
 
-## Repository structure
+AI-powered features require a valid OpenAI API key and available API credits on the backend. The rest of the application can be explored independently of AI generation.
 
-- `frontend/` — React application and Vite configuration
-- `backend/` — Express API, authentication, database access and SQL migrations
-- `render.yaml` — Render service blueprint
+## Tech Stack
 
-## Run locally
+| Layer | Technologies |
+| --- | --- |
+| **Frontend** | React 18, Vite, JavaScript, CSS |
+| **UI & Icons** | Lucide React |
+| **Backend** | Node.js 22, Express.js |
+| **Database** | PostgreSQL (Neon) |
+| **Authentication** | JSON Web Tokens (JWT), bcryptjs |
+| **AI Integration** | OpenAI API |
+| **Frontend Deployment** | Vercel |
+| **Backend Deployment** | Render |
+| **Version Control** | Git & GitHub |
 
-### Requirements
+## Application Architecture
+
+```mermaid
+flowchart TD
+    A[Student] --> B[CareerCoach Frontend]
+    B --> C[React + Vite]
+    C --> D[Express REST API]
+    D --> E[JWT Authentication]
+    D --> F[PostgreSQL Database]
+    D --> G[OpenAI API]
+    H[Vercel] --> C
+    I[Render] --> D
+    J[Neon] --> F
+```
+
+## Project Structure
+
+```text
+CareerCoach/
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── CareerToolkit.jsx
+│   │   └── StudentWorkspace.jsx
+│   ├── public/
+│   ├── .env.example
+│   └── package.json
+├── backend/
+│   ├── config/
+│   ├── middleware/
+│   ├── routes/
+│   ├── migrations/
+│   ├── db/
+│   ├── .env.example
+│   ├── server.js
+│   └── package.json
+├── render.yaml
+└── README.md
+```
+
+## Getting Started
+
+### Prerequisites
 
 - Node.js 22
 - npm
-- A PostgreSQL database (Neon works)
-- An OpenAI API key for AI roadmap generation
+- A PostgreSQL database
+- An OpenAI API key with available API credits for AI-powered features
 
-### 1. Configure the backend
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/aradhana-bit/CareerCoach.git
+cd CareerCoach
+```
+
+### 2. Set up the backend
 
 ```bash
 cd backend
@@ -54,59 +120,129 @@ npm install
 cp .env.example .env
 ```
 
-Set these values in `backend/.env`:
+Add your backend configuration to `backend/.env`:
 
-- `DATABASE_URL` — PostgreSQL connection string
-- `JWT_ACCESS_SECRET` — long, random secret used to sign access tokens
-- `CLIENT_URL` — frontend origin, usually `http://localhost:5173`
-- `OPENAI_API_KEY` — required only for AI roadmap generation
-- `OPENAI_MODEL` — defaults to `gpt-4.1-mini`
+```env
+PORT=5000
+NODE_ENV=development
+CLIENT_URL=http://localhost:5173
+DATABASE_URL=your_postgresql_connection_string
+JWT_ACCESS_SECRET=your_secure_access_secret
+JWT_REFRESH_SECRET=your_secure_refresh_secret
+OPENAI_API_KEY=your_openai_api_key
+OPENAI_MODEL=gpt-4.1-mini
+```
 
-Run the SQL migration files in `backend/migrations/` against the selected database, in numeric order. Keep the database URL and API key private; never commit your real `.env` file.
+Run the SQL migration files in `backend/migrations/` against your PostgreSQL database in their intended order.
 
-Start the API:
+Start the backend:
 
 ```bash
 npm run dev
 ```
 
-The API runs at `http://localhost:5000`. Check `http://localhost:5000/api/health` and `http://localhost:5000/api/health/db`.
+The API will be available at:
 
-### 2. Configure the frontend
+```text
+http://localhost:5000
+```
 
-Open a second terminal:
+Health check:
+
+```text
+http://localhost:5000/api/health
+```
+
+### 3. Set up the frontend
+
+Open a second terminal from the repository root:
 
 ```bash
 cd frontend
 npm install
 cp .env.example .env
+```
+
+Set the API URL in `frontend/.env`:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
-Set `VITE_API_URL=http://localhost:5000/api` in `frontend/.env`. Vite serves the app at `http://localhost:5173`.
+Open the local Vite URL shown in your terminal, usually:
 
-## Deployment configuration
+```text
+http://localhost:5173
+```
 
-### Vercel
+## Deployment
 
-- Root directory: `frontend`
-- Framework: Vite
-- Build command: `npm run build`
-- Output directory: `dist`
-- Environment variable: `VITE_API_URL=https://careercoach-api-y5py.onrender.com/api`
+### Frontend — Vercel
 
-### Render
+| Setting | Value |
+| --- | --- |
+| Project root | `frontend` |
+| Framework | Vite |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Environment variable | `VITE_API_URL=https://careercoach-api-y5py.onrender.com/api` |
 
-- Root directory: `backend`
-- Build command: `npm install`
-- Start command: `npm start`
-- Health check path: `/api/health`
+### Backend — Render
 
-Configure `DATABASE_URL`, `CLIENT_URL`, `JWT_ACCESS_SECRET` and `OPENAI_API_KEY` in the Render service environment. Set `CLIENT_URL` to the deployed frontend origin. Render's proxy trust is configured in the Express app for correct client IP handling by rate limits.
+The repository includes a `render.yaml` Blueprint configuration.
 
-## Security notes
+| Setting | Value |
+| --- | --- |
+| Service | Web Service |
+| Project root | `backend` |
+| Runtime | Node |
+| Build command | `npm install` |
+| Start command | `npm start` |
+| Health check | `/api/health` |
+| Region | Singapore |
+| Plan | Free |
 
-- Never commit `.env` files, database URLs, JWT secrets or provider API keys.
-- Use a unique, high-entropy `JWT_ACCESS_SECRET` in production.
-- Keep the frontend API URL public; keep the OpenAI key and database credentials server-side only.
-- Use HTTPS for deployed frontend and API traffic.
+Configure these environment variables in the Render service:
+
+- `DATABASE_URL`
+- `CLIENT_URL` — the deployed frontend origin
+- `JWT_ACCESS_SECRET`
+- `OPENAI_API_KEY`
+- `OPENAI_MODEL` — optional; defaults to `gpt-4.1-mini`
+
+Keep all credentials in the hosting provider's environment settings. Never put secrets in frontend variables.
+
+## Live Links
+
+| Resource | Link |
+| --- | --- |
+| **CareerCoach Application** | https://careercoach-three.vercel.app |
+| **Backend API** | https://careercoach-api-y5py.onrender.com |
+| **API Health Check** | https://careercoach-api-y5py.onrender.com/api/health |
+| **GitHub Repository** | https://github.com/aradhana-bit/CareerCoach |
+
+## Security
+
+- Passwords are hashed with bcryptjs.
+- Protected API routes use JWT authentication.
+- API responses are served through the Express backend.
+- Helmet is used for HTTP security headers.
+- CORS is restricted to configured frontend origins.
+- Rate limits protect sensitive and AI-powered endpoints.
+- Database credentials, JWT secrets, and OpenAI API keys must remain server-side.
+- Do not commit real `.env` files or expose API keys in the frontend.
+
+---
+
+<div align="center">
+
+**CareerCoach**  
+*Plan with clarity. Build with purpose. Move forward.*
+
+</div>
