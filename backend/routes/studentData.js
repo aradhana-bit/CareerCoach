@@ -36,7 +36,7 @@ router.put('/', async (req, res) => {
   try {
     await ensureSchema();
     const result = await pool.query(
-      'INSERT INTO student_workspace_data (user_id, data, updated_at) VALUES ($1, $2::jsonb, NOW()) ON CONFLICT (user_id) DO UPDATE SET data = EXCLUDED.data, updated_at = NOW() RETURNING updated_at',
+      'INSERT INTO student_workspace_data (user_id, data, updated_at) VALUES ($1, $2::jsonb, NOW()) ON CONFLICT (user_id) DO UPDATE SET data = student_workspace_data.data || EXCLUDED.data, updated_at = NOW() RETURNING updated_at',
       [req.user.sub, serialized]
     );
     res.json({ message: 'Student workspace synced.', updatedAt: result.rows[0].updated_at });
