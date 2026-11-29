@@ -223,3 +223,37 @@ footer{margin-top:38px}
 @media(max-width:900px){.hero{grid-template-columns:1fr;gap:30px;margin:55px auto}.hero-aside{max-width:620px}.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome-card{grid-column:span 2}.progress-card{grid-column:span 2}.dashboard-grid>.dash-card{grid-column:span 1}}
 @media(max-width:640px){.nav{height:58px}.hero{margin:48px auto}.hero h1{font-size:44px;letter-spacing:-2.6px}.hero-aside{padding:20px}.features{grid-template-columns:1fr;gap:10px}.feature,.feature+ .feature{padding:18px}.dashboard-top{align-items:flex-start;flex-direction:column;padding:20px}.dashboard-top .logout-btn{align-self:flex-end}.dashboard-grid{grid-template-columns:1fr}.welcome-card,.progress-card,.dashboard-grid>.dash-card{grid-column:1}.toolkit-section{padding:19px}.toolkit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.toolkit-grid{grid-template-columns:1fr}.hero h1{font-size:39px}.nav-note{display:none}}
+
+.learning-hub{margin:22px 0;padding:28px;border:1px solid #e3e5f0;border-radius:20px;background:#fff;box-shadow:0 10px 30px #29345a08}
+.learning-hub-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}
+.learning-hub-head .auth-kicker{margin-top:0}
+.learning-hub-head h2{font:800 25px Manrope,sans-serif;letter-spacing:-.8px;color:var(--ink);margin:8px 0}
+.learning-hub-head p{font-size:12px;line-height:1.7;color:#788296;margin:0;max-width:650px}
+.hub-total{display:grid;gap:2px;min-width:115px;padding:11px 15px;border:1px solid #e3e1fb;border-radius:13px;background:#f5f4ff;text-align:center}
+.hub-total strong{font:800 24px Manrope,sans-serif;color:#6256d9}
+.hub-total span{font-size:9px;color:#7b8496}
+.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.module-card{min-width:0;border:1px solid #e6e8f0;border-radius:15px;background:#fbfcff;overflow:hidden}
+.module-card-open{border-color:#c9c4fa;background:#fff;box-shadow:0 8px 22px #29345a0a}
+.module-summary{display:flex;width:100%;flex-direction:column;align-items:stretch;padding:17px;border:0;background:transparent;text-align:left;cursor:pointer;color:var(--ink)}
+.module-card-top{display:flex;justify-content:space-between;align-items:center}
+.module-index{font:800 21px Manrope,sans-serif;color:#8279df}
+.module-level{padding:5px 8px;border-radius:20px;background:#e8f7f1;color:#168b68;font-size:9px;font-weight:700}
+.module-category{margin-top:14px;color:#8b91a2;font-size:9px;font-weight:800;letter-spacing:1.1px}
+.module-summary h3{font:800 15px Manrope,sans-serif;margin:7px 0;color:#253047}
+.module-summary>p{min-height:54px;color:#778195;font-size:11px;line-height:1.65;margin:0 0 13px}
+.module-meta{display:flex;justify-content:space-between;color:#707b8e;font-size:10px}
+.module-progress{height:5px;margin:9px 0 11px;border-radius:8px;background:#eceef4;overflow:hidden}
+.module-progress span{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#786de5,#25a985)}
+.module-expand{display:flex;align-items:center;gap:4px;color:#5d53cb;font-size:10px;font-weight:800}
+.module-card-open .module-expand svg{transform:rotate(90deg)}
+.module-detail{padding:0 17px 17px;border-top:1px solid #eceef4}
+.module-detail>strong{display:block;margin:13px 0 8px;color:#39445a;font-size:11px}
+.module-lesson{display:flex;align-items:flex-start;gap:8px;padding:8px 0;color:#647086;font-size:10px;line-height:1.5;cursor:pointer}
+.module-lesson input{accent-color:#6256d9;margin:1px 0 0;flex:none}
+.module-lesson input:checked+span{text-decoration:line-through;color:#9aa2af}
+.module-project{margin-top:9px;padding:11px;border-radius:10px;background:#f2f1ff}
+.module-project b{font-size:10px;color:#5d53cb}
+.module-project p{margin:5px 0 0;color:#687386;font-size:10px;line-height:1.6}
+@media(max-width:900px){.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.learning-hub{padding:19px}.learning-hub-head{align-items:flex-start;flex-direction:column}.module-grid{grid-template-columns:1fr}.module-summary>p{min-height:0}}
