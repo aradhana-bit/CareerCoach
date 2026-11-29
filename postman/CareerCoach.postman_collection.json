@@ -1,0 +1,280 @@
+{
+  "info": {
+    "_postman_id": "c9a1d8f4-7b2e-4e6f-9d3a-ccareercoach01",
+    "name": "CareerCoach API",
+    "description": "Complete request collection for the CareerCoach student platform. Set baseUrl to the deployed backend or local API. Register/login requests automatically save the returned JWT in the token collection variable.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://careercoach-api-y5py.onrender.com",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "API health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/health"
+          },
+          "response": []
+        },
+        {
+          "name": "Database health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/health/db"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) { const body = pm.response.json(); if (body.token) pm.collectionVariables.set('token', body.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo Student\",\n  \"email\": \"student@example.com\",\n  \"password\": \"ChangeMe123!\",\n  \"userType\": \"student\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) { const body = pm.response.json(); if (body.token) pm.collectionVariables.set('token', body.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student@example.com\",\n  \"password\": \"ChangeMe123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Student account",
+      "item": [
+        {
+          "name": "Get my account and profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me"
+          }
+        },
+        {
+          "name": "Update student profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"headline\": \"Computer Science student\",\n  \"education\": [\n    {\n      \"degree\": \"B.Tech Computer Science\",\n      \"institution\": \"University\",\n      \"graduationYear\": \"2029\"\n    }\n  ],\n  \"skills\": [\n    \"Python\",\n    \"SQL\",\n    \"JavaScript\"\n  ],\n  \"experience\": [],\n  \"projects\": [\n    \"CareerCoach\"\n  ],\n  \"currentPosition\": \"Student\",\n  \"yearsExperience\": 0,\n  \"careerGoal\": \"Prepare for software and data roles\",\n  \"targetRole\": \"Data Analyst\",\n  \"softSkills\": [\n    \"Communication\"\n  ],\n  \"skillLevels\": {\n    \"Python\": \"Beginner\"\n  },\n  \"targetCompanies\": [],\n  \"preferredLocations\": [],\n  \"careerInterests\": [\n    \"Data Science\"\n  ],\n  \"githubUrl\": \"https://github.com/\",\n  \"linkedinUrl\": \"https://www.linkedin.com/\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/users/profile"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Career roadmaps",
+      "item": [
+        {
+          "name": "Get latest roadmap",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/roadmaps/latest"
+          }
+        },
+        {
+          "name": "Generate roadmap (requires OpenAI API credits)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/roadmaps/generate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Student workspace data",
+      "item": [
+        {
+          "name": "Get workspace data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/student-data"
+          }
+        },
+        {
+          "name": "Save workspace data",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"goals\": [],\n    \"savedResources\": [],\n    \"notes\": []\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/student-data"
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI assistant and evaluation (requires OpenAI API credits)",
+      "item": [
+        {
+          "name": "Assistant chat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Help me plan my next week of learning Python and SQL.\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/assistant/chat"
+          }
+        },
+        {
+          "name": "Evaluate resume / interview / project / skill gap / career plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"task\": \"resume\",\n  \"input\": \"Paste your resume text here.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/assistant/evaluate"
+          }
+        }
+      ]
+    }
+  ]
+}
