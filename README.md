@@ -92,6 +92,11 @@ CareerCoach/
 │   ├── .env.example
 │   ├── server.js
 │   └── package.json
+├── docs/
+│   ├── API.md
+│   └── DATABASE_SCHEMA.md
+├── postman/
+│   └── CareerCoach.postman_collection.json
 ├── render.yaml
 └── README.md
 ```
@@ -226,6 +231,27 @@ Keep all credentials in the hosting provider's environment settings. Never put s
 | **Backend API** | https://careercoach-api-y5py.onrender.com |
 | **API Health Check** | https://careercoach-api-y5py.onrender.com/api/health |
 | **GitHub Repository** | https://github.com/aradhana-bit/CareerCoach |
+
+## Submission Deliverables
+
+The repository includes the documentation and testing artefacts required for project submission.
+
+| Deliverable | Included resource |
+| --- | --- |
+| **GitHub repository and README** | Setup instructions, environment variables, technology stack, architecture, and deployment configuration are documented in this README. |
+| **API documentation** | [Complete API reference](docs/API.md) — endpoints, HTTP methods, authentication, request examples, validation and status codes. |
+| **Postman API collection** | [CareerCoach Postman collection](postman/CareerCoach.postman_collection.json) — import the JSON file into Postman to test the API endpoints. |
+| **Database schema / ER diagram** | [PostgreSQL schema and ER diagram](docs/DATABASE_SCHEMA.md) — tables, fields, keys, relationships and source migrations. |
+| **Deployed frontend** | [Open CareerCoach](https://careercoach-three.vercel.app) |
+| **Deployed backend** | [CareerCoach API](https://careercoach-api-y5py.onrender.com) · [Health check](https://careercoach-api-y5py.onrender.com/api/health) |
+
+### Import and run the Postman collection
+
+1. Download or open `postman/CareerCoach.postman_collection.json` from this repository.
+2. In Postman, select **Import** and choose the JSON collection file.
+3. Keep `baseUrl` set to the production backend, or change it to `http://localhost:5000` for local testing.
+4. Run **Register student** or **Login** first. The collection automatically stores the returned JWT in its `token` variable.
+5. Run the protected requests. AI requests require a configured OpenAI API key with available API credits.
 
 ## Security
 
