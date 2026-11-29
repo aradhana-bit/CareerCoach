@@ -5,6 +5,7 @@ const authenticate = require('../middleware/auth');
 const router = express.Router();
 const limiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 25, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'You have reached the AI assistant limit. Please try again later.' } });
 router.post('/chat', authenticate, limiter, async (req, res) => {
+  if (!pool) return res.status(503).json({ error: 'Database is not configured.' });
   if (!process.env.OPENAI_API_KEY) return res.status(503).json({ error: 'The AI assistant is not configured yet. Add OPENAI_API_KEY to the backend environment to enable it.' });
   const messages = Array.isArray(req.body?.messages) ? req.body.messages.slice(-12) : [];
   const safeMessages = messages.filter(item => item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string' && item.content.trim()).map(item => ({ role: item.role, content: item.content.trim().slice(0, 3000) }));
