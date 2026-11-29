@@ -6,6 +6,8 @@ const healthRoutes = require('./routes/health');
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');
 const roadmapRoutes = require('./routes/roadmaps');
+const studentDataRoutes = require('./routes/studentData');
+const assistantRoutes = require('./routes/assistant');
 const app = express();
 const port = process.env.PORT || 5000;
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
@@ -27,6 +29,8 @@ app.use('/api/health', healthRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/roadmaps', roadmapRoutes);
+app.use('/api/student-data', studentDataRoutes);
+app.use('/api/assistant', assistantRoutes);
 app.use((req, res) => res.status(404).json({ error: 'Route not found' }));
 app.use((error, req, res, next) => {
   console.error('Request failed:', error.message);
