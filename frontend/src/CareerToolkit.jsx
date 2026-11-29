@@ -1,7 +1,7 @@
 import React,{useEffect,useMemo,useState} from 'react';
 import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
 import pdfWorker from 'pdfjs-dist/legacy/build/pdf.worker.mjs?url';
-import * as mammoth from 'mammoth/mammoth.browser';
+import mammoth from 'mammoth/mammoth.browser';
 pdfjsLib.GlobalWorkerOptions.workerSrc=pdfWorker;
 import {FileText,Target,MessageSquare,Briefcase,ChevronRight,Plus,Trash2,ArrowUpRight,CalendarDays,FolderKanban,CheckCircle2,GraduationCap,Code2,Award,Compass,ClipboardList} from 'lucide-react';
 const API=(import.meta.env.VITE_API_URL||'http://localhost:5000/api').replace(/\/$/,'');
