@@ -11,7 +11,7 @@ router.post('/chat', authenticate, limiter, async (req, res) => {
   const safeMessages = messages.filter(item => item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string' && item.content.trim()).map(item => ({ role: item.role, content: item.content.trim().slice(0, 3000) }));
   if (!safeMessages.length || safeMessages[safeMessages.length - 1].role !== 'user') return res.status(400).json({ error: 'Send a message to start the conversation.' });
   try {
-    const result = await pool.query('SELECT u.name, p.education, p.skills, p.projects, p.career_goal, p.target_role FROM users u JOIN profiles p ON p.user_id = u.id WHERE u.id = $1', [req.user.sub]);
+    const result = await pool.query('SELECT u.name, p.education, p.skills, p.projects, p.career_goal, p.target_role, p.soft_skills, p.skill_levels, p.target_companies, p.preferred_locations, p.career_interests FROM users u JOIN profiles p ON p.user_id = u.id WHERE u.id = $1', [req.user.sub]);
     const profile = result.rows[0] || {};
     const context = {
       name: profile.name || 'Student',
@@ -19,7 +19,12 @@ router.post('/chat', authenticate, limiter, async (req, res) => {
       skills: Array.isArray(profile.skills) ? profile.skills : [],
       projects: Array.isArray(profile.projects) ? profile.projects : [],
       careerGoal: profile.career_goal || '',
-      targetRole: profile.target_role || ''
+      targetRole: profile.target_role || '',
+      softSkills: Array.isArray(profile.soft_skills) ? profile.soft_skills : [],
+      skillLevels: profile.skill_levels && typeof profile.skill_levels === 'object' ? profile.skill_levels : {},
+      targetCompanies: Array.isArray(profile.target_companies) ? profile.target_companies : [],
+      preferredLocations: Array.isArray(profile.preferred_locations) ? profile.preferred_locations : [],
+      careerInterests: Array.isArray(profile.career_interests) ? profile.career_interests : []
     };
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
