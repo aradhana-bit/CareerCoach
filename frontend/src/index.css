@@ -435,3 +435,66 @@ button:disabled{cursor:not-allowed;opacity:.62}
 .aptitude-options button.aptitude-correct{border-color:#78b58d;background:#e9f5eb;color:#246443}
 .aptitude-explanation{padding:12px;border-radius:10px;background:#edf5ed;color:#48634f;font-size:12px;line-height:1.6}
 @media(max-width:600px){.student-wide{grid-column:auto}.aptitude-options{grid-template-columns:1fr}}
+
+/* Student workspace pages */
+.tool-sync-note{display:inline-block;margin-top:9px;color:#71877a;font-size:10px;font-weight:700}
+.student-workspace-card{padding:26px;border:1px solid #e0e9e1;border-radius:19px;background:#fff;box-shadow:0 9px 28px #173d3208}
+.student-workspace-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:23px}
+.student-workspace-top h2{margin:8px 0 6px;color:#18382d;font:800 27px Manrope,sans-serif;letter-spacing:-.8px}
+.student-workspace-top p{margin:0;color:#788a7f;font-size:12px;line-height:1.65}
+.student-eyebrow{color:#62816f;font-size:9px;font-weight:800;letter-spacing:1.4px}
+.sync-state{flex:none;padding:7px 10px;border:1px solid #e5e9e5;border-radius:30px;background:#f8faf8;color:#7d8b80;font-size:9px;font-weight:700}
+.sync-state.sync-ok{border-color:#d7e9da;background:#eff7ef;color:#34724c}
+.student-helper,.student-footnote{color:#75877a;font-size:11px;line-height:1.7}
+.student-metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:16px 0 22px}
+.student-metric-grid>div{display:grid;gap:5px;padding:16px;border:1px solid #e3ebe4;border-radius:12px;background:#f8faf8}
+.student-metric-grid strong{color:#28745b;font:800 25px Manrope,sans-serif}
+.student-metric-grid span{color:#7b8a7f;font-size:10px}
+.student-subhead{margin:22px 0 14px;color:#294638;font:700 15px Manrope,sans-serif}
+.student-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}
+.student-form-grid label{display:grid;gap:6px;color:#607466;font-size:11px;font-weight:700}
+.student-form-grid input,.student-form-grid select,.student-inline-form input,.assistant-form input{width:100%;min-width:0;padding:11px 12px;border:1px solid #dce7de;border-radius:9px;background:#fff;color:#354b40;font:inherit;font-size:12px;outline:none}
+.student-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;align-self:end;padding:11px 14px;border:0;border-radius:9px;background:#286b51;color:#fff;font-size:11px;font-weight:700;cursor:pointer}
+.student-action:hover{background:#205840}
+.student-inline-form{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;margin-top:20px}
+.student-mini-button{padding:7px 10px;border:1px solid #dce7de;border-radius:8px;background:#fff;color:#426b56;font-size:10px;font-weight:700;cursor:pointer}
+.student-empty{padding:20px;border:1px dashed #dce7de;border-radius:12px;color:#849188;text-align:center;font-size:11px;line-height:1.7}
+.student-assistant{max-width:900px}
+.assistant-intro{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid #deebdf;border-radius:12px;background:#f4f8f3;color:#347253}
+.assistant-intro div{display:grid;gap:4px}
+.assistant-intro strong{font-size:12px}
+.assistant-intro span{color:#718477;font-size:10px;line-height:1.5}
+.assistant-messages{display:grid;gap:11px;max-height:440px;overflow:auto;padding:18px 0}
+.assistant-message{max-width:85%;padding:13px 15px;border:1px solid #e4ebe4;border-radius:13px;background:#fafcf9}
+.assistant-message.user{justify-self:end;border-color:#dce9df;background:#eff6ef}
+.assistant-message>span{color:#62816f;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.8px}
+.assistant-message p{margin:6px 0 0;color:#43574a;font-size:12px;line-height:1.75;white-space:pre-wrap}
+.assistant-form{display:flex;gap:9px;padding-top:14px;border-top:1px solid #e8eee8}
+.assistant-form input{flex:1}
+.assistant-form .student-action{flex:none}
+.student-error{color:#b54747;font-size:11px}
+.match-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px;border:1px solid #e4ebe4;border-radius:12px;margin:10px 0;background:#fff}
+.match-row>div{display:grid;gap:5px;min-width:0}
+.match-row strong{color:#294638;font-size:12px}
+.match-row span,.match-row p{margin:0;color:#7b8a7f;font-size:10px;line-height:1.6}
+.match-row a{display:inline-flex;align-items:center;gap:5px;color:#28745b;font-size:10px;font-weight:700;text-decoration:none;white-space:nowrap}
+.analytics-bar{margin:13px 0}
+.analytics-bar>div:first-child{display:flex;justify-content:space-between;margin-bottom:7px;color:#63776a;font-size:11px}
+.analytics-bar b{color:#28745b}
+.analytics-track{height:8px;overflow:hidden;border-radius:20px;background:#edf2ed}
+.analytics-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#9bbda0,#347b5d)}
+.achievement-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:18px}
+.achievement-card{display:grid;justify-items:start;gap:8px;padding:17px;border:1px solid #e4ebe4;border-radius:12px;background:#fafcf9;color:#9aa79c}
+.achievement-card strong{color:#496052;font-size:12px}
+.achievement-card span{color:#859187;font-size:10px;line-height:1.5}
+.achievement-card small{font-size:9px;font-weight:800}
+.achievement-card.earned{border-color:#cfe3d2;background:#f0f7ef;color:#347a50}
+.achievement-card.earned strong{color:#285b3d}
+.settings-panel{display:grid;gap:0}
+.settings-panel>div{display:grid;gap:7px;padding:17px 0;border-bottom:1px solid #e8eee8}
+.settings-panel>div:first-child{padding-top:0}
+.settings-panel strong{color:#365442;font-size:12px}
+.settings-panel span{color:#7b8a7f;font-size:11px;line-height:1.65}
+.settings-panel .student-action{justify-self:start}
+@media(max-width:760px){.student-workspace-card{padding:19px}.student-workspace-top{flex-direction:column}.student-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.student-inline-form{grid-template-columns:1fr}.match-row{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.student-form-grid{grid-template-columns:1fr}.achievement-grid{grid-template-columns:1fr}.assistant-form{flex-direction:column}.assistant-form .student-action{align-self:stretch}.student-workspace-top h2{font-size:23px}}
