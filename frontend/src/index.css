@@ -498,3 +498,6 @@ button:disabled{cursor:not-allowed;opacity:.62}
 .settings-panel .student-action{justify-self:start}
 @media(max-width:760px){.student-workspace-card{padding:19px}.student-workspace-top{flex-direction:column}.student-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.student-inline-form{grid-template-columns:1fr}.match-row{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.student-form-grid{grid-template-columns:1fr}.achievement-grid{grid-template-columns:1fr}.assistant-form{flex-direction:column}.assistant-form .student-action{align-self:stretch}.student-workspace-top h2{font-size:23px}}
+
+.ai-feedback{margin-top:15px;padding:16px;border:1px solid #dce9de;border-radius:12px;background:#f3f8f3}.ai-feedback strong{display:block;color:#2d6647;font-size:11px}.ai-feedback p{margin:8px 0 0;color:#506456;font-size:12px;line-height:1.8;white-space:pre-wrap}.tool-sync-note{display:block}
+@media(max-width:760px){.workspace-sidebar{max-height:380px;overflow-y:auto}}
