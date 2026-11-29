@@ -38,6 +38,11 @@ export default function App(){
     setWorkspacePage('overview');setScreen('dashboard');
   };
   useEffect(()=>{
+    if(screen!=='dashboard')return;
+    const target=document.querySelector('.workspace-page-heading')||document.getElementById('dashboard-overview');
+    target?.scrollIntoView({behavior:'smooth',block:'start'});
+  },[workspacePage,screen]);
+  useEffect(()=>{
     const token=localStorage.getItem('careercoach_token');
     if(!token){setCheckingSession(false);return;}
     loadDashboard(token).catch(()=>{localStorage.removeItem('careercoach_token');setAccount(null);}).finally(()=>setCheckingSession(false));
