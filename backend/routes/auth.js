@@ -15,7 +15,7 @@ router.post('/register', async (req, res) => {
   if (!normalizedName || normalizedName.length > 120) return res.status(400).json({ error: 'Enter a name between 1 and 120 characters.' });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) return res.status(400).json({ error: 'Enter a valid email address.' });
   if (typeof password !== 'string' || password.length < 8 || password.length > 72) return res.status(400).json({ error: 'Password must be between 8 and 72 characters.' });
-  if (!['student', 'professional'].includes(userType)) return res.status(400).json({ error: 'Choose student or professional.' });
+  if (userType !== 'student') return res.status(400).json({ error: 'CareerCoach is currently available for student accounts.' });
   if (!pool) return res.status(503).json({ error: 'Database is not configured.' });
   if (!secret()) return res.status(503).json({ error: 'Authentication is not configured.' });
   const client = await pool.connect();
