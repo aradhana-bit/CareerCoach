@@ -112,3 +112,61 @@ footer span{color:#7b8494}
 @media(max-width:480px){.page{padding:18px 16px}.hero{margin:58px auto 52px}.hero h1{font-size:44px;letter-spacing:-2.5px}.hero-copy{font-size:14px}.form-grid{grid-template-columns:1fr}.dashboard-top{align-items:flex-start;flex-direction:column}.logout-btn{align-self:flex-end;margin-top:-5px}.dash-card{padding:20px}}
 
 .session-loading{min-height:65vh;display:grid;place-content:center;justify-items:center;gap:14px;color:#7b8494;font-size:13px;text-align:center}
+
+.password-field{position:relative;display:flex;align-items:center}
+.password-field input{padding-right:46px}
+.password-toggle{position:absolute;right:12px;display:grid;place-items:center;border:0;background:none;color:#7b8496;cursor:pointer;padding:5px}
+.password-toggle:hover{color:#6256d9}
+.toolkit-section{margin-top:25px;padding:27px;border:1px solid #e3e5f0;border-radius:20px;background:#fff;box-shadow:0 10px 30px #29345a08}
+.toolkit-heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:19px}
+.toolkit-heading .auth-kicker{margin-top:0}
+.toolkit-heading h2{font-family:Manrope,sans-serif;font-size:25px;letter-spacing:-.8px;margin:8px 0;color:var(--ink)}
+.toolkit-heading p{margin:0;color:#788296;font-size:12px;line-height:1.7}
+.toolkit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tool-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:175px;padding:17px;border:1px solid #e7e8f1;border-radius:15px;background:#fbfcff;text-align:left;color:var(--ink);cursor:pointer}
+.tool-card:hover,.tool-card-active{transform:translateY(-2px);border-color:#c9c4fa;background:#f8f7ff;box-shadow:0 10px 24px #29345a0b}
+.tool-icon{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:#efedff;color:#6256d9}
+.tool-card strong{font-family:Manrope,sans-serif;font-size:13px}
+.tool-card small{color:#7b8496;font-size:11px;line-height:1.6}
+.tool-open{display:flex;align-items:center;gap:4px;margin-top:auto;color:#5d53cb;font-size:10px;font-weight:800}
+.tool-panel{margin-top:18px;padding:22px;border:1px solid #e5e6f0;border-radius:16px;background:#fcfcff}
+.tool-panel-top{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.tool-panel-top .muted-label{color:#6256d9}
+.tool-panel-top h3{font-family:Manrope,sans-serif;font-size:19px;margin:7px 0;color:#253047}
+.tool-panel>p{color:#748094;font-size:12px;line-height:1.7}
+.tool-close{border:1px solid #e2e5ed;border-radius:9px;padding:7px 11px;background:#fff;color:#6d7789;font-size:11px;cursor:pointer}
+.tool-textarea{display:block;width:100%;padding:13px 14px;border:1px solid #e0e4ed;border-radius:11px;background:#fff;color:#1c2639;outline:none;font:inherit;font-size:12px;line-height:1.7;resize:vertical}
+.tool-textarea:focus{border-color:#8e85e8;box-shadow:0 0 0 4px #6256d915}
+.tool-primary,.tool-secondary{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;padding:10px 14px;border:0;border-radius:9px;background:linear-gradient(105deg,#6d61df,#5549c9);color:#fff;font-size:11px;font-weight:700;cursor:pointer}
+.tool-primary:disabled{opacity:.5;cursor:not-allowed}
+.tool-secondary{border:1px solid #e0e4ed;background:#fff;color:#5f6b7e}
+.resume-result{margin-top:18px;padding-top:17px;border-top:1px solid #e7e9f1}
+.resume-score{display:flex;align-items:baseline;gap:9px}
+.resume-score strong{font-family:Manrope,sans-serif;font-size:38px;color:#6256d9}
+.resume-score span,.resume-result>p{color:#7b8496;font-size:11px}
+.resume-checks{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.resume-checks>div{display:flex;justify-content:space-between;gap:10px;padding:10px;border:1px solid #e8eaf1;border-radius:9px;background:#fff;font-size:11px;color:#596579}
+.check-good{color:#168b68}.check-missing{color:#b7791f}
+.tool-suggestions{padding-left:18px;color:#687386;font-size:11px;line-height:1.9}
+.skill-gap-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0}
+.skill-gap-stats>div{display:grid;gap:4px;padding:13px;border:1px solid #e8e9f1;border-radius:11px;background:#fff}
+.skill-gap-stats strong{font-family:Manrope,sans-serif;font-size:23px;color:#6256d9}
+.skill-gap-stats span{font-size:10px;color:#7b8496}
+.tool-panel h4{margin:17px 0 9px;color:#354056;font-size:12px}
+.interview-question{margin:15px 0;padding:18px;border:1px solid #dedbfb;border-radius:12px;background:#f5f4ff;color:#34305f;font-family:Manrope,sans-serif;font-size:16px;font-weight:700;line-height:1.6}
+.answer-label{display:grid;gap:8px;color:#596579;font-size:11px;font-weight:700}
+.tool-actions{display:flex;gap:9px;flex-wrap:wrap}
+.job-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:17px 0}
+.job-form label{display:grid;gap:6px;color:#596579;font-size:11px;font-weight:700}
+.job-form input,.job-form select{width:100%;padding:10px 11px;border:1px solid #e0e4ed;border-radius:9px;background:#fff;color:#253047;font:inherit;font-size:12px}
+.job-form .tool-primary{align-self:end;margin:0;min-height:38px}
+.application-list{display:grid;gap:8px;margin-top:15px}
+.application-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #e8eaf1;border-radius:10px;background:#fff}
+.application-row>div{display:grid;gap:4px;flex:1;min-width:0}
+.application-row strong{font-size:12px;color:#344057}
+.application-row span{font-size:10px;color:#7b8496}
+.application-row .application-status{padding:5px 8px;border-radius:20px;background:#f0efff;color:#5d53cb;font-weight:700;white-space:nowrap}
+.application-row button{display:grid;place-items:center;border:0;background:none;color:#9a6670;cursor:pointer}
+.empty-applications{padding:14px;border:1px dashed #dfe2ec;border-radius:10px;color:#8791a2;font-size:11px;text-align:center}
+@media(max-width:900px){.toolkit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.toolkit-section{padding:19px}.toolkit-grid{grid-template-columns:1fr 1fr}.tool-card{min-height:160px;padding:13px}.resume-checks{grid-template-columns:1fr}.job-form{grid-template-columns:1fr}.application-row{flex-wrap:wrap}.toolkit-heading h2{font-size:21px}}
