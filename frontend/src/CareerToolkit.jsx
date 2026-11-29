@@ -5,6 +5,7 @@ const questionsFor=role=>{const value=(role||'').toLowerCase();if(value.includes
 export default function CareerToolkit({profile={},page='tools'}){
  const [active,setActive]=useState(page==='learning'?'':page==='tools'?'':page);
  useEffect(()=>{setActive(page==='learning'||page==='tools'?'':page);},[page]);
+ useEffect(()=>{if(page==='learning'){document.querySelector('.learning-hub')?.scrollIntoView({behavior:'smooth',block:'start'});return;}if(active){document.querySelector('.tool-panel')?.scrollIntoView({behavior:'smooth',block:'start'});}else if(page==='tools'){document.querySelector('.toolkit-heading')?.scrollIntoView({behavior:'smooth',block:'start'});}},[active,page]);
  const [aiFeedback,setAiFeedback]=useState('');
  const [aiBusy,setAiBusy]=useState(false);
  const [aiError,setAiError]=useState('');
