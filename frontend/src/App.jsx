@@ -14,11 +14,23 @@ export default function App(){
   const [error,setError]=useState('');
   const [success,setSuccess]=useState('');
   const [account,setAccount]=useState(null);
+  const [roadmap,setRoadmap]=useState(null);
+  const [roadmapBusy,setRoadmapBusy]=useState(false);
+  const [roadmapError,setRoadmapError]=useState('');
   const loadDashboard=async token=>{
     const response=await fetch(API+'/users/me',{headers:{Authorization:'Bearer '+token}});
     const data=await response.json();
     if(!response.ok)throw new Error(data.error||'Could not load your dashboard.');
-    setAccount(data.user);setUserType(data.user.userType||'student');setScreen('dashboard');
+    setAccount(data.user);setUserType(data.user.userType||'student');
+    const roadmapResponse=await fetch(API+'/roadmaps/latest',{headers:{Authorization:'Bearer '+token}});
+    if(roadmapResponse.ok){const roadmapData=await roadmapResponse.json();setRoadmap(roadmapData.roadmap);}
+    setScreen('dashboard');
+  };
+  const generateRoadmap=async()=>{
+    setRoadmapBusy(true);setRoadmapError('');
+    try{const response=await fetch(API+'/roadmaps/generate',{method:'POST',headers:{Authorization:'Bearer '+localStorage.getItem('careercoach_token')}});const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not generate your roadmap.');setRoadmap(data.roadmap);}
+    catch(e){setRoadmapError(e.message||'Unable to generate your roadmap. Please try again.');}
+    finally{setRoadmapBusy(false);}
   };
   const editProfile=()=>{
     const p=account?.profile||{};const education=p.education?.[0]||{};
@@ -65,8 +77,9 @@ export default function App(){
       <article className="dash-card progress-card"><div className="dash-card-head"><span className="dash-icon"><TrendingUp size={20}/></span><span className="muted-label">PROFILE COMPLETION</span></div><div className="progress-number">{percent}<small>%</small></div><div className="progress-track"><span style={{width:percent+'%'}}/></div><p>{percent===100?'Your profile looks complete.':'Complete more details to get more relevant recommendations.'}</p><button className="inline-action" onClick={editProfile}>Improve your profile <ArrowUpRight size={15}/></button></article>
       <article className="dash-card"><div className="dash-card-head"><span className="dash-icon"><Code2 size={20}/></span><span className="muted-label">YOUR SKILLS</span></div><div className="skill-tags">{skills.length?skills.map((skill,i)=><span key={skill+i}>{skill}</span>):<p>Add your skills to see them here.</p>}</div><button className="inline-action" onClick={editProfile}>Update skills <ArrowUpRight size={15}/></button></article>
       <article className="dash-card"><div className="dash-card-head"><span className="dash-icon"><BookOpen size={20}/></span><span className="muted-label">{userType==='student'?'EDUCATION':'EXPERIENCE'}</span></div><h3>{userType==='student'?(education.degree||'Education details'):(p.currentPosition||'Current role')}</h3><p>{userType==='student'?[education.fieldOfStudy,education.institution,education.semester].filter(Boolean).join(' · ')||'Add your education details.':p.yearsExperience?p.yearsExperience+' years of experience':'Add your professional experience.'}</p><button className="inline-action" onClick={editProfile}>Update details <ArrowUpRight size={15}/></button></article>
-      <article className="dash-card"><div className="dash-card-head"><span className="dash-icon"><Compass size={20}/></span><span className="muted-label">YOUR NEXT STEPS</span></div><ul className="next-list"><li><CheckCircle2 size={15}/> Set a clear target role</li><li><CheckCircle2 size={15}/> Identify skills to strengthen</li><li><CheckCircle2 size={15}/> Build a practical learning plan</li></ul><span className="coming-label">PERSONALIZED ROADMAP · COMING NEXT</span></article>
+      <article className="dash-card"><div className="dash-card-head"><span className="dash-icon"><Compass size={20}/></span><span className="muted-label">YOUR NEXT STEPS</span></div><ul className="next-list"><li><CheckCircle2 size={15}/> Set a clear target role</li><li><CheckCircle2 size={15}/> Identify skills to strengthen</li><li><CheckCircle2 size={15}/> Build a practical learning plan</li></ul><button className="inline-action" onClick={generateRoadmap} disabled={roadmapBusy}>{roadmapBusy?'Building your roadmap…':roadmap?'Refresh my roadmap':'Generate my roadmap'} <Sparkles size={15}/></button>{roadmapError&&<p className="roadmap-error" role="alert">{roadmapError}</p>}</article>
       <article className="dash-card"><div className="dash-card-head"><span className="dash-icon"><FileText size={20}/></span><span className="muted-label">PROJECTS & PORTFOLIO</span></div><h3>{projects.length?projects.length+' projects added':'Showcase your work'}</h3><p>{projects.length?projects.join(' · '):'Add projects that demonstrate your skills and experience.'}</p><button className="inline-action" onClick={editProfile}>Manage projects <ArrowUpRight size={15}/></button></article></div>
+      {roadmap&&<section className="roadmap-section"><div className="roadmap-heading"><div><div className="auth-kicker">YOUR PERSONALIZED PLAN</div><h2>Your career roadmap</h2></div><span className="roadmap-duration">{roadmap.roadmap?.estimatedDuration||'Your action plan'}</span></div><p className="roadmap-summary">{roadmap.roadmap?.summary}</p>{roadmap.roadmap?.skillGaps?.length>0&&<div className="roadmap-gaps"><strong>Skills to strengthen</strong><div className="skill-tags">{roadmap.roadmap.skillGaps.map((skill,i)=><span key={skill+i}>{skill}</span>)}</div></div>}<div className="milestone-grid">{(roadmap.roadmap?.milestones||[]).map((step,i)=><article className="milestone-card" key={step.title+i}><div className="milestone-number">0{i+1}</div><span className="muted-label">{step.timeframe}</span><h3>{step.title}</h3><p>{step.objective}</p><ul>{(step.tasks||[]).map((task,j)=><li key={j}>{task}</li>)}</ul>{step.outcome&&<div className="milestone-outcome">Outcome: {step.outcome}</div>}</article>)}</div>{roadmap.roadmap?.weeklyHabits?.length>0&&<div className="weekly-habits"><strong>Weekly habits</strong><ul>{roadmap.roadmap.weeklyHabits.map((habit,i)=><li key={i}>{habit}</li>)}</ul></div>}</section>}
       <div className="dashboard-foot"><Sparkles size={16}/> Your dashboard will grow as you make progress. CareerCoach is just getting started.</div></section>;
     })()}
     {screen==='complete'&&<section className="auth-wrap"><div className="auth-card account-card"><div className="auth-icon success-icon"><CheckCircle2 size={23}/></div><div className="auth-kicker">PROFILE SAVED</div><h1>You’re ready for what’s next.</h1><p className="auth-sub">{success} Your CareerCoach profile is now set up. Next, we’ll use it to build your personalized career dashboard.</p><button className="submit-btn" onClick={()=>setScreen('profile')}>Edit profile</button><button className="text-btn" onClick={signOut}>Sign out</button></div></section>}
