@@ -28,9 +28,8 @@ export default function CareerToolkit({profile={}}){
 {id:'career',category:'CAREER READINESS',title:'Resume & Interview Lab',level:'All levels',duration:'1 week',description:'Present your work clearly and prepare structured interview answers.',lessons:['Writing impact-focused resume bullets','Project storytelling with STAR','Common behavioural interview questions','Technical interview preparation checklist'],project:'Prepare a one-page resume and practice five interview answers.'}
 ];
  const moduleKey=profile.userId?'careercoach_modules_'+profile.userId:'careercoach_modules_guest';
- const [completed,setCompleted]=useState({});
+ const [completed,setCompleted]=useState(()=>{try{return JSON.parse(localStorage.getItem(moduleKey)||'{}');}catch{return {};}});
  const [openedModule,setOpenedModule]=useState('python');
- useEffect(()=>{try{setCompleted(JSON.parse(localStorage.getItem(moduleKey)||'{}'));}catch{setCompleted({});}},[moduleKey]);
  useEffect(()=>{localStorage.setItem(moduleKey,JSON.stringify(completed));},[completed,moduleKey]);
  const moduleDone=module=>module.lessons.filter((lesson,index)=>completed[module.id+'_'+index]).length;
  const cards=[{id:'resume',icon:FileText,title:'Resume Analyzer',desc:'Check your resume structure and impact.'},{id:'skills',icon:Target,title:'Skill Gap Finder',desc:'Compare skills with your target role.'},{id:'interview',icon:MessageSquare,title:'Interview Practice',desc:'Practice role-focused questions.'},{id:'jobs',icon:Briefcase,title:'Application Tracker',desc:'Organize your job opportunities.'}];
