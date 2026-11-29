@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import CareerToolkit from './CareerToolkit';
-import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, GraduationCap, Sparkles, Target, TrendingUp, UserRound, CheckCircle2, LogOut, BookOpen, Compass, FileText, Code2, PencilLine, Eye, EyeOff, LayoutDashboard, Map, BookOpenCheck, Wrench, FolderKanban, ChevronRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, GraduationCap, Sparkles, Target, TrendingUp, UserRound, CheckCircle2, LogOut, BookOpen, Compass, FileText, Code2, PencilLine, Eye, EyeOff, LayoutDashboard, Map, BookOpenCheck, Wrench, FolderKanban, ChevronRight, CalendarDays } from 'lucide-react';
 const API = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/$/, '');
 const paths=[{type:'student',title:'I’m a student',detail:'Build skills, land internships and get placement-ready.',icon:GraduationCap,tag:'Start strong'},{type:'professional',title:'I’m a professional',detail:'Grow your career, switch roles and reach your next milestone.',icon:BriefcaseBusiness,tag:'Level up'}];
 const features=[{icon:Target,title:'A plan that fits you',text:'Get a clear roadmap shaped around your goals and experience.'},{icon:TrendingUp,title:'See your progress',text:'Understand your strengths and the skills to work on next.'},{icon:Sparkles,title:'AI-powered guidance',text:'Get practical support for resumes, interviews and career decisions.'}];
