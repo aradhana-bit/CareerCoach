@@ -257,3 +257,21 @@ footer{margin-top:38px}
 .module-project p{margin:5px 0 0;color:#687386;font-size:10px;line-height:1.6}
 @media(max-width:900px){.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.learning-hub{padding:19px}.learning-hub-head{align-items:flex-start;flex-direction:column}.module-grid{grid-template-columns:1fr}.module-summary>p{min-height:0}}
+
+.goal-form{display:flex;gap:10px;margin:16px 0}
+.goal-form input{flex:1;min-width:0;padding:12px 13px;border:1px solid #e1e4ed;border-radius:10px;background:#fff;color:#29344a;font:inherit;font-size:12px}
+.goal-summary{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 10px;margin:15px 0;padding:14px;border-radius:12px;background:#f5f4ff}
+.goal-summary strong{font-size:20px;color:#6256d9}.goal-summary>span{font-size:11px;color:#788296}.goal-summary .module-progress{grid-column:1/-1;margin:6px 0 0}
+.goal-list,.project-list{display:grid;gap:8px;margin-top:14px}
+.goal-row,.project-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #e8eaf1;border-radius:11px;background:#fff}
+.goal-row label{display:flex;align-items:center;gap:9px;flex:1;font-size:12px;color:#4b566b;cursor:pointer}
+.goal-row input{accent-color:#6256d9}.goal-done{text-decoration:line-through;color:#9ba3b0}
+.goal-row button,.project-row>button{border:0;background:transparent;color:#9aa2b1;cursor:pointer;padding:5px}
+.project-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:17px 0}
+.project-form label{display:grid;gap:6px;color:#687386;font-size:11px;font-weight:700}
+.project-form input,.project-form select,.project-row select{width:100%;min-width:0;padding:10px 11px;border:1px solid #e1e4ed;border-radius:9px;background:#fff;color:#354158;font:inherit;font-size:11px}
+.project-form .tool-primary{align-self:end}
+.project-row-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#f0efff;color:#655bd1}
+.project-row-main{display:grid;gap:4px;flex:1;min-width:0}.project-row-main strong{font-size:12px;color:#354158}.project-row-main span{font-size:10px;color:#8992a2}
+.project-row select{width:auto;max-width:130px}
+@media(max-width:600px){.goal-form{flex-direction:column}.project-form{grid-template-columns:1fr}.project-row{flex-wrap:wrap}.project-row select{max-width:none;flex:1}}
