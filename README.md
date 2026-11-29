@@ -253,6 +253,14 @@ The repository includes the documentation and testing artefacts required for pro
 4. Run **Register student** or **Login** first. The collection automatically stores the returned JWT in its `token` variable.
 5. Run the protected requests. AI requests require a configured OpenAI API key with available API credits.
 
+## Postman Collection Visuals
+
+The following visuals are **illustrative UI mockups** showing how the CareerCoach requests are organised in Postman. They are not screenshots of live requests or verified response evidence. For assessed API testing evidence, import the collection above, execute each request in Postman, and capture the actual request and response panels.
+
+![Illustrative Postman registration request mockup](docs/screenshots/postman-registration-mockup.svg)
+
+![Illustrative Postman health-check request mockup](docs/screenshots/postman-health-mockup.svg)
+
 ## Security
 
 - Passwords are hashed with bcryptjs.
