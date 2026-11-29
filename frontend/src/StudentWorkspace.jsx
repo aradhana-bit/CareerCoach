@@ -16,7 +16,7 @@ export default function StudentWorkspace({page,profile={}}){
  const token=()=>localStorage.getItem('careercoach_token');
  useEffect(()=>{
   let alive=true;
-  fetch(API+'/student-data',{headers:{Authorization:'Bearer '+token()}}).then(async response=>{const payload=await response.json();if(!response.ok)throw new Error(payload.error||'Could not load saved student data.');if(alive){setData(old=>({...old,...(payload.data?.student||{})}));setSync('synced');}}).catch(()=>{if(alive)setSync('offline');}).finally(()=>{if(alive)setLoaded(true);});
+  fetch(API+'/student-data',{headers:{Authorization:'Bearer '+token()}}).then(async response=>{const payload=await response.json();if(!response.ok)throw new Error(payload.error||'Could not load saved student data.');if(alive){setData(old=>({...old,...(payload.data?.student||{}),opportunities:payload.data?.toolkit?.opportunities||payload.data?.student?.opportunities||[]}));setSync('synced');}}).catch(()=>{if(alive)setSync('offline');}).finally(()=>{if(alive)setLoaded(true);});
   return()=>{alive=false;};
  },[profile.userId]);
  useEffect(()=>{
