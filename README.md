@@ -1,5 +1,11 @@
 <div align="center">
 
+<img src="README-BANNER.svg" alt="CareerCoach — Building ideas into reality" width="100%" />
+
+</div>
+
+<div align="center">
+
 # CareerCoach
 
 **A career development workspace that helps college students plan, build skills, and prepare for opportunities.**
