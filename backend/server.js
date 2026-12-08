@@ -35,6 +35,18 @@ app.use((req, res) => res.status(404).json({ error: 'Route not found' }));
 app.use((error, req, res, next) => {
   console.error('Request failed:', error.message);
   if (res.headersSent) return next(error);
-  res.status(error.message === 'Origin not allowed by CORS' ? 403 : 500).json({ error: error.message === 'Origin not allowed by CORS' ? 'This website is not allowed to access the API.' : 'An unexpected server error occurred.' });
+  if (error.type === 'entity.parse.failed') {
+    return res.status(400).json({ error: 'Invalid JSON payload.' });
+  }
+  if (error.type === 'entity.too.large') {
+    return res.status(413).json({ error: 'Request body is too large.' });
+  }
+  if (error.message === 'Origin not allowed by CORS') {
+    return res.status(403).json({ error: 'This website is not allowed to access the API.' });
+  }
+  res.status(500).json({ error: 'An unexpected server error occurred.' });
 });
-app.listen(port, '0.0.0.0', () => console.log(`CareerCoach API listening on port ${port}`));
+if (require.main === module) {
+  app.listen(port, '0.0.0.0', () => console.log(`CareerCoach API listening on port ${port}`));
+}
+module.exports = app;
