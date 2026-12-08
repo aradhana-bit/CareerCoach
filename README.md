@@ -12,7 +12,7 @@
 
 <img src="https://img.shields.io/badge/CAREERCOACH-245B45?style=for-the-badge" alt="CareerCoach theme" />
 
-[Repository](https://github.com/aradhana-bit/CareerCoach) · [GitHub Profile](https://github.com/aradhana-bit)
+**[Live App](https://careercoach-three.vercel.app)** · [Backend API](https://careercoach-api-y5py.onrender.com) · [Repository](https://github.com/aradhana-bit/CareerCoach) · [GitHub Profile](https://github.com/aradhana-bit)
 
 </div>
 
