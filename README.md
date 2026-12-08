@@ -2,13 +2,11 @@
 
 # CareerCoach
 
-**A focused career development workspace for college students.**
+**A career development workspace that helps college students plan, build skills, and prepare for opportunities.**
 
-Plan your career, strengthen your skills, prepare for placements, and keep your progress organised — all in one place.
+<img src="https://img.shields.io/badge/ARADHANA%20%7C%20PROJECT-98334A?style=for-the-badge" alt="Aradhana project" />
 
-[![Live App](https://img.shields.io/badge/Live%20App-Visit%20CareerCoach-245B45?style=for-the-badge)](https://careercoach-three.vercel.app)
-[![Frontend](https://img.shields.io/badge/Frontend-Vercel-111111?style=flat-square&logo=vercel&logoColor=white)](https://careercoach-three.vercel.app)
-[![Backend](https://img.shields.io/badge/Backend-Render-46E3B7?style=flat-square&logo=render&logoColor=111111)](https://careercoach-api-y5py.onrender.com)
+[Repository](https://github.com/aradhana-bit/CareerCoach) · [GitHub Profile](https://github.com/aradhana-bit)
 
 </div>
 
@@ -276,7 +274,7 @@ The health-check visual was removed because it was not rendering reliably. The A
 
 <div align="center">
 
-**CareerCoach**  
+**CareerCoach**
 *Plan with clarity. Build with purpose. Move forward.*
 
 </div>
