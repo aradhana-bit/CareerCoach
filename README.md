@@ -4,7 +4,7 @@
 
 **A career development workspace that helps college students plan, build skills, and prepare for opportunities.**
 
-<img src="https://img.shields.io/badge/ARADHANA%20%7C%20PROJECT-98334A?style=for-the-badge" alt="Aradhana project" />
+<img src="https://img.shields.io/badge/CAREERCOACH-245B45?style=for-the-badge" alt="CareerCoach theme" />
 
 [Repository](https://github.com/aradhana-bit/CareerCoach) · [GitHub Profile](https://github.com/aradhana-bit)
 
